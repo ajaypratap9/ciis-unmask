@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIIS-UNMASK | Advanced Financial Crime Detection Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+<body>
+    <!-- Cybersecurity Grid Background -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="/logo.png" class="main-logo" alt="">
+                    <div style="font-family: Arial, Helvetica, sans-serif;" class="logo-text">
+                        <h1 class="app-title">CIIS-UNMASK</h1>
+                        <p class="app-subtitle">By-Imposter Syndicate</p>
+                    </div>
+                </div>
+                <div class="system-status">
+                    <div class="status-item">
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3h18v18H3zM9 9h6v6H9z"/>
+                        </svg>
+                        <div class="status-info">
+                            <span class="status-label">Memory</span>
+                            <span id="memoryUsage" class="status-value">0 MB</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+                        </svg>
+                        <div class="status-info">
+                            <span class="status-label">Processing</span>
+                            <span class="status-value">Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- File Upload Section -->
+        <section class="glass-card upload-section">
+            <div class="card-header">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <h2>Data Ingestion Hub</h2>
+            </div>
+            <div class="card-body">
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="csvFiles" accept=".csv,.zip" multiple class="file-input">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <p class="upload-text">Drop CSV files or ZIP archives here</p>
+                        <p class="upload-subtext">Supports unlimited file sizes • Auto-extraction • Multi-threading</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('csvFiles').click()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17,8 12,3 7,8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Select Files
+                        </button>
+                    </div>
+                </div>
+                <div class="file-list" id="fileList"></div>
+            </div>
+        </section>
+
+        <!-- Column Mapping Section -->
+        <section class="glass-card mapping-section">
+            <div class="card-header">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="7.5,4.21 12,6.81 16.5,4.21"/>
+                    <polyline points="7.5,19.79 7.5,14.6 3,12"/>
+                    <polyline points="21,12 16.5,14.6 16.5,19.79"/>
+                </svg>
+                <h2>Intelligent Column Mapping</h2>
+            </div>
+            <div class="card-body">
+                <div class="mapping-grid" id="mappingGrid">
+                    <div class="mapping-placeholder">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="6" x2="12" y2="12"/>
+                            <line x1="16" y1="10" x2="12" y2="12"/>
+                            <line x1="8" y1="10" x2="12" y2="12"/>
+                        </svg>
+                        <p>Upload files to configure column mappings</p>
+                    </div>
+                </div>
+                <div class="mapping-actions">
+                    <button id="confirmMapping" class="btn btn-primary" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="20,6 9,17 4,12"/>
+                        </svg>
+                        Confirm Mapping
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Configuration -->
+        <section class="glass-card analysis-config">
+            <div class="card-header">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="8" y1="6" x2="21" y2="6"/>
+                    <line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+                <h2>Pattern Detection Rules</h2>
+            </div>
+            <div class="card-body">
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-header">
+                            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 12l2 2 4-4"/>
+                            </svg>
+                            <span class="rule-name">Smurfing Detection</span>
+                        </div>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="smurfingRule" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-header">
+                            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            </svg>
+                            <span class="rule-name">Circular Flow</span>
+                        </div>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="circularRule" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-header">
+                            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span class="rule-name">Layering Schemes</span>
+                        </div>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="layeringRule" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-header">
+                            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <rect x="7" y="7" width="10" height="10" rx="1" ry="1"/>
+                            </svg>
+                            <span class="rule-name">Structuring</span>
+                        </div>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="structuringRule" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button id="beginAnalysis" class="btn btn-primary btn-large" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    Begin Advanced Analysis
+                </button>
+            </div>
+        </section>
+
+        <!-- Visualization Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Live Statistics -->
+            <section class="glass-card stats-panel">
+                <div class="card-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <h3>Live Analytics</h3>
+                </div>
+                <div class="card-body">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalTransactions">0</div>
+                            <div class="stat-label">Total Transactions</div>
+                            <div class="stat-trend positive">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                                <span id="transactionTrend">+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value threat" id="suspiciousCount">0</div>
+                            <div class="stat-label">Threats Detected</div>
+                            <div class="stat-trend negative">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                                    <polyline points="17 18 23 18 23 12"/>
+                                </svg>
+                                <span id="threatTrend">+0</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value warning" id="flaggedAmount">$0</div>
+                            <div class="stat-label">Flagged Amount</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar">
+                                    <div id="amountProgress" class="progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="riskScore">0/100</div>
+                            <div class="stat-label">Risk Assessment</div>
+                            <div class="risk-meter">
+                                <div id="riskMeter" class="risk-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Visualization -->
+            <section class="glass-card viz-panel">
+                <div class="card-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <h3>Transaction Network</h3>
+                    <div class="viz-controls">
+                        <button id="zoomIn" class="control-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                                <line x1="11" y1="8" x2="11" y2="14"/>
+                                <line x1="8" y1="11" x2="14" y2="11"/>
+                            </svg>
+                        </button>
+                        <button id="zoomOut" class="control-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                                <line x1="8" y1="11" x2="14" y2="11"/>
+                            </svg>
+                        </button>
+                        <button id="panChart" class="control-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M5 12l5-5M5 12l5 5M5 12h14"/>
+                            </svg>
+                        </button>
+                        <button id="resetView" class="control-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M1 4v6h6M23 20v-6h-6"/>
+                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="networkChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Charts -->
+            <section class="glass-card charts-panel">
+                <div class="card-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <h3>Advanced Analytics</h3>
+                </div>
+                <div class="card-body">
+                    <div class="charts-grid">
+                        <div class="chart-item">
+                            <h4>Transaction Timeline</h4>
+                            <div class="mini-chart" style="position: relative; height: 120px;">
+                                <canvas id="timelineChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <h4>Risk Heatmap</h4>
+                            <div class="mini-chart" style="position: relative; height: 120px;">
+                                <canvas id="heatmapChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <h4>Amount Distribution</h4>
+                            <div class="mini-chart" style="position: relative; height: 120px;">
+                                <canvas id="distributionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <h4>Pattern Frequency</h4>
+                            <div class="mini-chart" style="position: relative; height: 120px;">
+                                <canvas id="patternChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Alerts -->
+            <section class="glass-card alerts-panel">
+                <div class="card-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <h3>Threat Detection</h3>
+                    <div class="alert-filters">
+                        <button class="filter-btn active" data-level="all">All</button>
+                        <button class="filter-btn" data-level="high">Critical</button>
+                        <button class="filter-btn" data-level="medium">Medium</button>
+                        <button class="filter-btn" data-level="low">Low</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="alertsList" class="alerts-list">
+                        <div class="alert-placeholder">
+                            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <p>Real-time threat monitoring active</p>
+                            <p class="alert-subtext">Begin analysis to detect suspicious patterns</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Investigation Report -->
+        <section class="glass-card report-section">
+            <div class="card-header">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                </svg>
+                <h2>Investigation Report Generator</h2>
+            </div>
+            <div class="card-body">
+                <div class="report-config">
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label for="caseNumber">Case Reference</label>
+                            <input type="text" id="caseNumber" class="cyber-input" placeholder="CASE-2025-001">
+                        </div>
+                        <div class="config-item">
+                            <label for="investigator">Lead Investigator</label>
+                            <input type="text" id="investigator" class="cyber-input" placeholder="Detective Name">
+                        </div>
+                        <div class="config-item">
+                            <label for="jurisdiction">Jurisdiction</label>
+                            <input type="text" id="jurisdiction" class="cyber-input" placeholder="Department/Agency">
+                        </div>
+                        <div class="config-item">
+                            <label for="priority">Priority Level</label>
+                            <select id="priority" class="cyber-select">
+                                <option value="high">High Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="low">Low Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-actions">
+                    <button id="generateReport" class="btn btn-primary" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        Generate Report
+                    </button>
+                    <button id="exportReport" class="btn btn-secondary" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-15"/>
+                            <path d="M7 10l5 5 5-5"/>
+                            <path d="M12 15V3"/>
+                        </svg>
+                        Export PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Processing Overlay -->
+    <div id="processingOverlay" class="processing-overlay hidden">
+        <div class="processing-content">
+            <div class="cyber-loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <h3 id="processingTitle">Processing Financial Data</h3>
+            <div class="progress-container">
+                <div class="cyber-progress">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+            <p id="processingStatus">Initializing enterprise analysis engine...</p>
+            <div class="processing-stats">
+                <div class="stat">
+                    <span class="stat-label">Records Processed:</span>
+                    <span id="recordsProcessed" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Threats Found:</span>
+                    <span id="threatsFound" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Processing Speed:</span>
+                    <span id="processingSpeed" class="stat-value">0 rec/sec</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Investigation Report</h2>
+                <button id="closeModal" class="modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="reportContent" class="report-content"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="downloadReport" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
